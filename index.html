@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PEC3 - Cancelaciones y antelación de reserva</title>
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+  <style>
+    body { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; font: 17px/1.55 Georgia, serif; color: #222; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: 1.8rem; text-wrap: balance; }
+    h2 { font-size: 1.3rem; margin-top: 2rem; }
+    label, summary, table { font: 1rem/1.6 Arial, sans-serif; }
+    label { display: block; }
+    #c1, #c2, #c3 { height: 360px; }
+    label, summary { cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .3rem; border-bottom: 1px solid #ccc; }
+    td { text-align: center; }
+    tbody th { white-space: nowrap; }
+    footer { margin-top: 2rem; font-size: .92rem; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+<h1>Cancelaciones y antelación de reserva en dos hoteles de Portugal</h1>
+<p>PEC3 - Visualización de datos - Miguel Ángel Sicilia García</p>
+<p>De 118.563 reservas de un hotel urbano en Lisboa y un resort en el Algarve (2015-2017), se canceló el <b>37,3%</b>.
+Hasta un año de antelación, <b>cuanto antes se hizo la reserva, más se canceló</b>, sobre todo en el hotel urbano.</p>
+
+<h2>1. ¿Se cancelan más las reservas hechas con antelación?</h2>
+<p>Quien gestiona las reservas de un hotel tiene que prever cuántas acabarán en una estancia.
+He agrupado las reservas en seis tramos según los días entre la reserva y la llegada prevista.
+En el hotel urbano el porcentaje de cancelación pasa del 12,3% en las reservas de la última semana al 62,8% en las hechas entre 181 y 365 días antes.
+En el resort, del 6,6% al 41,4%.</p>
+<p>Las reservas con depósito Non Refund se cancelan casi todas y se concentran en los tramos de más antelación (apartado 2).
+Al excluirlas se comprueba si el patrón depende de ellas.</p>
+<div role="radiogroup" aria-label="Reservas incluidas">
+  <label><input type="radio" name="m" value="all" checked> Todas las reservas</label>
+  <label><input type="radio" name="m" value="sin_nr"> Excluir depósito Non Refund</label>
+</div>
+<div id="c1" role="img" aria-label="Porcentaje de cancelación por antelación y hotel"></div>
+<p id="modeNote" aria-live="polite"></p>
+<details>
+  <summary>Ver tabla de datos de la figura 1</summary>
+  <table>
+    <caption>Porcentaje de cancelación (número de reservas)</caption>
+    <thead><tr><th>Días</th><th>Urbano (Lisboa)</th><th>Resort (Algarve)</th></tr></thead>
+    <tbody id="t1"></tbody>
+  </table>
+</details>
+
+<h2>2. Tipo de depósito: un resultado que no encaja</h2>
+<p>Esperaba que las reservas pagadas por adelantado se cancelaran menos.
+Sin embargo, el 99,4% de las 14.586 reservas con depósito no reembolsable (Non Refund) están canceladas, frente al 28,6% de las 103.815 reservas sin depósito.</p>
+<div id="c2" role="img" aria-label="Porcentaje de cancelación por tipo de depósito y hotel"></div>
+<p>Figura 2. Porcentaje de reservas canceladas por tipo de depósito.
+En el hotel urbano solo hay 20 reservas Refundable.</p>
+<p>Las reservas Non Refund tienen rasgos muy concentrados.
+El 97,3% de las 14.572 con país conocido son de Portugal, el 93,6% se tramitó por agencias o turoperadores y su antelación mediana es de 183 días, frente a 57 en las reservas sin depósito.
+El 62,9% figura en el segmento de mercado Groups, aunque ninguna tiene customer_type = Group.
+Con estos datos no puedo saber si se trata de un error de codificación o de un tipo de reserva concreto, así que no las interpreto como clientes que pagaron y perdieron el dinero.
+Por eso la figura 1 permite excluirlas.</p>
+
+<h2>3. Conclusiones y límites</h2>
+<p>Hasta un año de antelación, las reservas hechas antes se cancelan más, sobre todo en el hotel urbano, y el patrón se mantiene al excluir las reservas Non Refund.
+Con esa exclusión, en el tramo de más de un año baja, aunque hay pocas reservas para afirmar nada.
+Es una asociación entre variables, no una relación causal.</p>
+<p>La visualización sirve para saber qué reservas conviene tratar como menos seguras al prever la ocupación, no para explicar por qué se cancelan.
+La antelación puede ir unida a otras variables, como el canal de venta, el tipo de cliente o el país, que no he separado.
+Además, los datos son de solo dos hoteles y de 2015 a 2017.</p>
+
+<h2>4. Anexo: precio por mes</h2>
+<p>Como contexto, el precio medio por noche (adr) de las reservas no canceladas cambia mucho según el mes en el resort: la mediana pasa de 46 € en enero a 180 € en agosto.
+En el hotel urbano se mueve entre 79 y 119 €.</p>
+<div id="c3" role="img" aria-label="Mediana de adr por mes y hotel"></div>
+<p>Figura 3. Mediana de adr por mes de llegada (74.388 reservas no canceladas).</p>
+
+</main>
+
+<footer>
+<p><b>Datos.</b> Antonio, N., de Almeida, A. y Nunes, L. (2019). Hotel booking demand datasets. <em>Data in Brief</em>, 22, 41-49. <a href="https://doi.org/10.1016/j.dib.2018.11.126">https://doi.org/10.1016/j.dib.2018.11.126</a>. 119.390 reservas con llegada prevista entre el 1 de julio de 2015 y el 31 de agosto de 2017.</p>
+<p><b>Preparación.</b> He sustituido por 0 los 4 valores ausentes de children y he eliminado 180 reservas sin personas, 645 sin noches y 2 con adr negativa o igual o superior a 1.000 €. Quedan 118.563 reservas.</p>
+<p><b>Definición.</b> Una reserva cuenta como cancelada si is_canceled = 1, eso incluye las cancelaciones (42.982) y los clientes que no se presentaron (1.193). Los porcentajes se calculan sobre reservas.</p>
+<p><b>Herramientas.</b> El análisis y los cálculos se realizaron en R con RStudio. Los gráficos se muestran con <a href="https://plotly.com/javascript/">Plotly</a> y el filtro se controla con JavaScript. La página está publicada en GitHub Pages.</p>
+</footer>
+
+<script>
+const D = {
+  "labels": ["0-7", "8-30", "31-90", "91-180", "181-365", ">365"],
+  "meses": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+  "all": {
+    "Resort (Algarve)": {"rate": [6.6, 22.1, 32.7, 37.6, 41.4, 46.9], "n": [8735, 6337, 8689, 8184, 7279, 441]},
+    "Urbano (Lisboa)": {"rate": [12.3, 31.0, 40.0, 48.0, 62.8, 71.1], "n": [10511, 12511, 20747, 18200, 14226, 2703]}
+  },
+  "sin_nr": {
+    "Resort (Algarve)": {"rate": [6.3, 21.9, 31.0, 32.8, 35.4, 27.8], "n": [8694, 6303, 8480, 7546, 6599, 324]},
+    "Urbano (Lisboa)": {"rate": [11.7, 28.4, 32.9, 35.9, 43.0, 18.2], "n": [10431, 12051, 18551, 14751, 9292, 955]}
+  },
+  "dep": {
+    "Resort (Algarve)": {"No Deposit": {"rate": 25.0, "n": 37804}, "Non Refund": {"rate": 96.0, "n": 1719}, "Refundable": {"rate": 15.5, "n": 142}},
+    "Urbano (Lisboa)": {"No Deposit": {"rate": 30.6, "n": 66011}, "Non Refund": {"rate": 99.8, "n": 12867}, "Refundable": {"rate": 70.0, "n": 20}}
+  },
+  "price": {
+    "Resort (Algarve)": {"median": [46.0, 50.0, 55.0, 74.5, 72.0, 100.8, 146.9, 180.0, 87.9, 58.0, 46.4, 55.8], "n": [1835, 2288, 2542, 2530, 2497, 2011, 3097, 3223, 2094, 2533, 1943, 1962]},
+    "Urbano (Lisboa)": {"median": [80.0, 81.0, 88.0, 105.3, 118.5, 115.0, 112.0, 112.7, 109.0, 100.0, 79.2, 82.4], "n": [2233, 3024, 4027, 4000, 4532, 4348, 4753, 5352, 4269, 4286, 2649, 2360]}
+  }
+};
+
+const nota = {
+  all: 'Figura 1. Todas las reservas (118.563). El porcentaje sube en cada tramo en los dos hoteles. El último tramo tiene pocas reservas: 2.703 en el urbano y 441 en el resort.',
+  sin_nr: 'Figura 1. Sin depósito Non Refund (103.977 reservas). Hasta 365 días el aumento se mantiene, aunque es menor: urbano del 11,7% al 43,0% y resort del 6,3% al 35,4%. En el tramo de más de un año baja en los dos hoteles y el resort queda por encima del urbano (27,8% frente a 18,2%), pero con pocas reservas: 955 en el urbano y 324 en el resort.'
+};
+
+const hoteles = ["Urbano (Lisboa)", "Resort (Algarve)"];
+const estilos = [
+  { nombre: "Urbano", color: "#1f77b4", punto: "circle", linea: "solid", trama: "" },
+  { nombre: "Resort", color: "#d95f02", punto: "square", linea: "dash", trama: "/" }
+];
+const opciones = { responsive: true, displayModeBar: false };
+const base = {
+  font: { family: "Arial", size: 14 },
+  separators: ",.",
+  legend: { orientation: "h", y: -0.2 },
+  xaxis: { type: "category", automargin: true, fixedrange: true },
+  margin: { l: 60, r: 66, t: 18, b: 55 }
+};
+const canceladas = { title: { text: "% de reservas canceladas" }, ticksuffix: "%", automargin: true, fixedrange: true };
+
+function lineas(id, etiquetas, datos, ejeY, tituloX) {
+  if (!window.Plotly) return;
+  const precio = id === "c3";
+  const series = hoteles.map((hotel, i) => ({
+    name: hotel,
+    x: etiquetas,
+    y: precio ? datos[hotel].median : datos[hotel].rate,
+    customdata: datos[hotel].n,
+    mode: "lines+markers",
+    line: { color: estilos[i].color, dash: estilos[i].linea },
+    marker: { symbol: estilos[i].punto, size: 8 },
+    hovertemplate: hotel + "<br>%{x}" + (precio ? ": %{y:.1f} €" : " días: %{y:.1f} %")
+      + "<br>%{customdata:,} reservas<extra></extra>"
+  }));
+  const finales = series.map((serie, i) => ({
+    x: etiquetas[etiquetas.length - 1], y: serie.y[serie.y.length - 1],
+    text: estilos[i].nombre, font: { color: estilos[i].color },
+    showarrow: false, xanchor: "left", xshift: 8
+  }));
+  Plotly.react(id, series, {
+    ...base, showlegend: false,
+    xaxis: { ...base.xaxis, title: { text: tituloX } },
+    yaxis: ejeY, annotations: finales
+  }, opciones);
+}
+
+if (!window.Plotly) {
+  for (const grafico of document.querySelectorAll('div[role="img"]')) {
+    grafico.style.height = "auto";
+    grafico.textContent = "Para ver este gráfico, comprueba la conexión y recarga la página.";
+  }
+}
+
+function antelacion(modo) {
+  const datos = D[modo];
+  document.getElementById("modeNote").textContent = nota[modo];
+  const filas = D.labels.map((dias, i) => {
+    const celdas = hoteles.map(hotel => {
+      const tasa = datos[hotel].rate[i].toFixed(1).replace(".", ",");
+      const n = datos[hotel].n[i].toLocaleString("es-ES", { useGrouping: true });
+      return "<td>" + tasa + " % (" + n + ")</td>";
+    });
+    return "<tr><th scope='row'>" + dias + "</th>" + celdas.join("") + "</tr>";
+  });
+  document.getElementById("t1").innerHTML = filas.join("");
+  lineas("c1", D.labels, datos, { ...canceladas, range: [0, 80] }, "Antelación (días)");
+}
+
+for (const boton of document.querySelectorAll('input[name="m"]')) {
+  boton.onchange = () => antelacion(boton.value);
+}
+antelacion(document.querySelector('input[name="m"]:checked').value);
+
+const tipos = ["No Deposit", "Refundable", "Non Refund"];
+const barras = hoteles.map((hotel, i) => ({
+  type: "bar", name: hotel, x: tipos,
+  y: tipos.map(tipo => D.dep[hotel][tipo].rate),
+  customdata: tipos.map(tipo => D.dep[hotel][tipo].n),
+  marker: { color: estilos[i].color, pattern: { shape: estilos[i].trama } },
+  hovertemplate: hotel + "<br>%{x}: %{y:.1f} %<br>%{customdata:,} reservas<extra></extra>"
+}));
+if (window.Plotly) Plotly.newPlot("c2", barras, {
+  ...base, barmode: "group", margin: { ...base.margin, r: 12 },
+  yaxis: { ...canceladas, range: [0, 105] }
+}, opciones);
+
+lineas("c3", D.meses, D.price, {
+  title: { text: "Mediana de ADR (€)" }, rangemode: "tozero", automargin: true, fixedrange: true
+}, "Mes de llegada");
+
+</script>
+</body>
+</html>
